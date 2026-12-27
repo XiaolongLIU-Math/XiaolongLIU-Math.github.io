@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f6ee">
+<meta name="color-scheme" content="light">
+<meta name="description" content="《春秋》《左傳》十二公編年閱讀，按馬驌《左傳事緯》原次追索事目，參閱婚姻世系、列國君臣及經典引文。">
+<title>春秋經緯</title>
+<link rel="icon" href="seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#reading">跳至正文</a>
+<header id="mast">
+  <div class="brandBox">
+    <a id="brand" href="#/year/yin/1" aria-label="春秋經緯，返回編年"><img src="seal.svg" width="35" height="35" alt=""><span>春秋經緯</span></a>
+  </div>
+  <nav id="primary" aria-label="主目錄">
+    <a data-nav="year" href="#/year/yin/1">編年</a>
+    <a data-nav="event" href="#/events">事緯</a>
+    <a data-nav="person" href="#/people">人物</a>
+    <a data-nav="search" href="#/search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>檢索</a>
+  </nav>
+  <div class="mastRight">
+    <button id="outlineToggle" data-action="contents" title="段目" aria-label="展開段目" aria-controls="outline"><svg viewBox="0 0 24 24"><path d="M7 6h14M7 12h14M7 18h14M2 6h1M2 12h1M2 18h1"/></svg></button>
+    <a id="aboutLink" href="#/about">凡例</a>
+    <button data-action="prefs" id="prefs" aria-label="閱讀設定" title="閱讀設定"><span>字</span><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></button>
+  </div>
+</header>
+<div id="shell">
+  <aside id="outline" aria-label="段目" tabindex="-1"></aside>
+  <main id="reading" tabindex="-1" aria-label="閱讀區"><noscript>請在本機瀏覽器啟用 JavaScript 以讀取本書。</noscript></main>
+  <aside id="timeline" aria-label="十二公年表" tabindex="-1"></aside>
+</div>
+<button id="yearHandle" data-action="years" aria-controls="timeline" aria-expanded="false">年表</button>
+<div id="scrim" data-action="dismiss" hidden></div>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <header><h2 id="dialogTitle"></h2><button data-action="close" class="icon" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button></header>
+  <div id="dialogBody"></div>
+</dialog>
+<div role="status" aria-live="polite" id="toast"></div>
+<script src="boot.js"></script>
+<script src="data/core.js"></script>
+<script src="app.js"></script>
+<script src="reader.js"></script>
+<script src="relations.js"></script>
+<script src="indexes.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

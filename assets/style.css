@@ -983,3 +983,13 @@ mjx-container[display="true"] {
   margin: .08em .12em 0 0;
   color: var(--accent);
 }
+
+/* Keep the four-character reading link on one line alongside Notes and Links. */
+@media (max-width: 440px) {
+  .bottom-nav a[lang="zh-Hant"] {
+    white-space: nowrap;
+    padding-inline: clamp(3px, 1.7vw, 8px);
+    gap: 2px;
+    font-size: clamp(.86rem, 4.35vw, 1.125rem);
+  }
+}

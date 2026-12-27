@@ -1,11 +1,39 @@
 # Xiaolong Liu · 数学学术主页
 
-这份文件夹可以直接作为 GitHub Pages 仓库使用。包括六个页面、原照片、两篇论文及可展开摘要、TeX 数学公式、完整本地字体，以及自动发布配置。不需要付费服务、数据库、API 密钥或安装前端工具。
+这份文件夹可以直接作为 GitHub Pages 仓库使用。包括六个学术页面、春秋經緯子站、原照片、论文及可展开摘要、TeX 数学公式、完整本地字体，以及自动发布配置。不需要付费服务、数据库、API 密钥或安装前端工具。
+
+## 春秋經緯與本次更新
+
+學術頁底部依序為 Notes、Links、[春秋經緯](chunqiu-jingwei/)。[Friends](friends/) 保留原網址與朋友名單，入口移到 [Links](links/) 清單最末。各學術頁共用原本的按鈕樣式。
+
+閱讀器為獨立靜態子站，第一次點擊直接進入隱公元年，以後在同一瀏覽器續讀。分享指定年、事目或人物時請保留網址的 `#` 及其後文字。現有 `scripts/build.py` 會將整個子站複製到發布目錄並加入站點地圖。修改資料請在開發專案完成，再同步其 `dist/` 的內容。請勿上傳原始 PDF、開發資料、瀏覽器測試輸出或 `_site`。正文採用私人直排白文本，公開前請先確認該整理本的標點、分段及數位整理可供發布。引書、參校本與字型來源見站內「凡例」及 `chunqiu-jingwei/fonts/`。
+
+### 用瀏覽器更新現有主頁
+
+本倉庫已有 GitHub Pages 工作流程。確認有權公開後，可以直接用瀏覽器更新。先在 GitHub 登入有寫入權限的帳號，進入 [main 分支的上傳頁](https://github.com/xiaolongliu-math/xiaolongliu-math.github.io/upload/main)。也可在倉庫首頁選 **Add file → Upload files**。
+
+將更新資料夾內的項目一起拖入上傳區，保持原來的目錄層級。主頁應顯示為 `index.html`，閱讀器應顯示為 `chunqiu-jingwei/index.html`。如果這兩條路徑前面還有一層包裝資料夾，請取消這次上傳，打開包裝資料夾再拖入裡面的各項。原倉庫其他內容、工作流程及驗證檔均保留。
+
+等所有檔案載入後，填寫本次修改說明，若可直接提交至 `main`，選該項再按 **Commit changes**。這一步會更新公開倉庫並觸發發布。詳細操作見 [GitHub 上傳說明](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)。
+
+### 用 Git 更新
+
+也可在這個倉庫的根目錄執行下列命令。兩種方法擇一即可。最後一行才會上傳。
+
+```sh
+git status --short
+git add -- README.md index.html assets/style.css notes/index.html friends/index.html links/index.html experts/index.html tools/index.html chunqiu-jingwei/
+git diff --cached --stat
+git commit -m "將 Friends 收入 Links，加入春秋經緯閱讀器"
+git push origin main
+```
+
+在倉庫的 [Actions](https://github.com/XiaolongLIU-Math/XiaolongLIU-Math.github.io/actions) 核對 Publish academic homepage 成功後，檢查 [主頁](https://xiaolongliu-math.github.io/) 和[閱讀器](https://xiaolongliu-math.github.io/chunqiu-jingwei/)。若遠端已有新提交而拒絕推送，先取回並檢查差異，避免強制覆蓋。
 
 ## 第一次发布
 
 1. 登录 GitHub，创建一个 **Public（公开）** 仓库，推荐名称：`你的GitHub用户名.github.io`。这样主页地址就是 `https://你的GitHub用户名.github.io/`。
-2. 把解压后的**文件夹内全部内容**上传到仓库的根目录，使用 `main` 分支。根目录应直接看到 `index.html`、`assets`、`notes`、`friends`、`links`、`experts`、`tools`、`scripts` 和 `.github`，不要再套一层文件夹。不要仅上传 ZIP。
+2. 把解压后的**文件夹内全部内容**上传到仓库的根目录，使用 `main` 分支。根目录应直接看到 `index.html`、`assets`、`notes`、`friends`、`links`、`experts`、`tools`、`chunqiu-jingwei`、`scripts` 和 `.github`，不要再套一层文件夹。不要仅上传 ZIP。
 3. **必须包含 `.github/workflows/pages.yml`。** 如果浏览器提示隐藏文件无法上传，在仓库选择 **Add file → Create new file**，文件名填 `.github/workflows/pages.yml`，复制本文件夹中对应文件的内容并提交。已经配置过的网站无需重复操作。
 4. 在仓库打开 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions**。网站已经附带发布配置，无需再创建模板。
 5. 打开 **Actions → Publish academic homepage → Run workflow → Run workflow**。以后每次向 `main` 提交修改，都会自动更新网站。
@@ -21,7 +49,8 @@
 | --- | --- |
 | 基本信息、研究、论文、报告 | `index.html` |
 | 讲义 | `notes/index.html` |
-| 朋友链接 | `friends/index.html` |
+| 朋友链接（Links 末項） | `friends/index.html` |
+| 春秋經緯 | `chunqiu-jingwei/` 內的靜態成品 |
 | 资料链接 | `links/index.html` |
 | 学者主页 | `experts/index.html` |
 | 数学工具 | `tools/index.html` |
@@ -31,7 +60,7 @@
 
 网页内容都是普通 HTML。只改文字时不用调整发布配置。修改后提交到 `main` 即可自动发布。`_site` 是发布过程中生成的目录，不要手动修改或上传。
 
-Basic Information 按你提供的原文保留为 fourth-year graduate (& second-year Ph.D.)，分为三组条目。两篇论文分别链接到 arXiv:2609.17720 和 arXiv:2507.21582，PDF 链接直接打开 arXiv 的 PDF 页面。
+Basic Information 按你提供的原文保留为 fourth-year graduate (& second-year Ph.D.)，分为三组条目。论文及 PDF 链接以 `index.html` 中的实际条目为准。
 
 ## 已有网站：上传更新文件
 
