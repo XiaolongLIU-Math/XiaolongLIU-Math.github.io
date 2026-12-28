@@ -166,7 +166,7 @@ function aboutPage(){
   const urls=core.urls;
   indexSide('凡例',`<button data-action="scrollID" data-id="editions">經傳底本</button><button data-action="scrollID" data-id="sw">事緯及專名</button><button data-action="scrollID" data-id="notes">校記與引書</button><button data-action="scrollID" data-id="use">資料使用</button>`);
   main.innerHTML=`<article class="reference about">${indexHeading('凡例與底本')}
-    <p>以魯紀年為經，馬驌事目為緯。首次從隱公元年起讀，日後從本機保存的位置續讀。由獨立網址進入時，以指定頁面為先。</p>
+    <p>以魯紀年為經，馬驌事目為緯。點左上書名可回首頁。首頁的「進入」與「編年」都會接續上次讀到的位置。首次從隱公元年起讀。由獨立網址進入時，以指定頁面為先。</p>
     <h2 id="editions">經傳底本</h2>
     <p>正文從讀者提供的《春秋左傳》直排白文本，據卷末說明，王海寶校改，以楊伯峻《春秋左傳注》中華書局一九九〇年第二版為主要底本。直排本另有校改，並非楊氏注本原頁。保留原字、異體及標點，橫排，原檔自造字依字形轉為通用碼。</p>
     <p>前七二二年至前四六八年共二百五十五年。經、傳分列，號次參照直排本欄端數字。隱元先傳在本站列於經後，哀十六止經，傳至哀二十七，末附「悼之四年」。追敘留在見載的年份。</p>

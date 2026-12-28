@@ -8,13 +8,13 @@
 <meta name="description" content="《春秋》《左傳》十二公編年閱讀，按馬驌《左傳事緯》原次追索事目，參閱婚姻世系、列國君臣及經典引文。">
 <title>春秋經緯</title>
 <link rel="icon" href="seal.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=448ee79ce0c2">
 </head>
-<body>
-<a class="skip" href="#reading">跳至正文</a>
+<body data-route="home">
+<a class="skip" href="#reading" data-action="focusMain">跳至正文</a>
 <header id="mast">
   <div class="brandBox">
-    <a id="brand" href="#/year/yin/1" aria-label="春秋經緯，返回編年"><img src="seal.svg" width="35" height="35" alt=""><span>春秋經緯</span></a>
+    <a id="brand" href="#/home" aria-label="春秋經緯，返回首頁" title="返回首頁"><img src="seal.svg" width="35" height="35" alt=""><span>春秋經緯</span></a>
   </div>
   <nav id="primary" aria-label="主目錄">
     <a data-nav="year" href="#/year/yin/1">編年</a>
@@ -28,6 +28,12 @@
     <button data-action="prefs" id="prefs" aria-label="閱讀設定" title="閱讀設定"><span>字</span><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></button>
   </div>
 </header>
+<template id="titlePage">
+  <article class="cover" aria-labelledby="coverTitle">
+    <h1 id="coverTitle">春秋經緯</h1>
+    <a id="enterBook" href="#/year/yin/1" data-action="resume">進入</a>
+  </article>
+</template>
 <div id="shell">
   <aside id="outline" aria-label="段目" tabindex="-1"></aside>
   <main id="reading" tabindex="-1" aria-label="閱讀區"><noscript>請在本機瀏覽器啟用 JavaScript 以讀取本書。</noscript></main>
@@ -40,12 +46,12 @@
   <div id="dialogBody"></div>
 </dialog>
 <div role="status" aria-live="polite" id="toast"></div>
-<script src="boot.js"></script>
-<script src="data/core.js"></script>
-<script src="app.js"></script>
-<script src="reader.js"></script>
-<script src="relations.js"></script>
-<script src="indexes.js"></script>
-<script src="main.js"></script>
+<script src="boot.js?v=856cab2d79d6"></script>
+<script src="data/core.js?v=67239f58a26b"></script>
+<script src="app.js?v=fca26f55fe09"></script>
+<script src="reader.js?v=1095d6d91487"></script>
+<script src="relations.js?v=a3f83680ceba"></script>
+<script src="indexes.js?v=309d31d7d5ee"></script>
+<script src="main.js?v=f393da123993"></script>
 </body>
 </html>

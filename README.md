@@ -6,13 +6,13 @@
 
 學術頁底部依序為 Notes、Links、[春秋經緯](chunqiu-jingwei/)。[Friends](friends/) 保留原網址與朋友名單，入口移到 [Links](links/) 清單最末。各學術頁共用原本的按鈕樣式。
 
-閱讀器為獨立靜態子站，第一次點擊直接進入隱公元年，以後在同一瀏覽器續讀。分享指定年、事目或人物時請保留網址的 `#` 及其後文字。現有 `scripts/build.py` 會將整個子站複製到發布目錄並加入站點地圖。修改資料請在開發專案完成，再同步其 `dist/` 的內容。請勿上傳原始 PDF、開發資料、瀏覽器測試輸出或 `_site`。正文採用私人直排白文本，公開前請先確認該整理本的標點、分段及數位整理可供發布。引書、參校本與字型來源見站內「凡例」及 `chunqiu-jingwei/fonts/`。
+點學術主頁下方的「春秋經緯」進入[書名首頁](chunqiu-jingwei/#/home)。首頁「進入」與「編年」都會回到這個瀏覽器上次讀到的位置。第一次閱讀從隱公元年開始。點閱讀器左上角書名可隨時回首頁，保留進度。分享指定年、事目或人物時請保留網址的 `#` 及其後文字。現有 `scripts/build.py` 會將整個子站複製到發布目錄並加入站點地圖。修改資料請在開發專案完成，再同步其 `dist/` 的內容。請勿上傳原始 PDF、開發資料、瀏覽器測試輸出或 `_site`。正文採用私人直排白文本，公開前請先確認該整理本的標點、分段及數位整理可供發布。引書、參校本與字型來源見站內「凡例」及 `chunqiu-jingwei/fonts/`。
 
 ### 用瀏覽器更新現有主頁
 
 本倉庫已有 GitHub Pages 工作流程。確認有權公開後，可以直接用瀏覽器更新。先在 GitHub 登入有寫入權限的帳號，進入 [main 分支的上傳頁](https://github.com/xiaolongliu-math/xiaolongliu-math.github.io/upload/main)。也可在倉庫首頁選 **Add file → Upload files**。
 
-將更新資料夾內的項目一起拖入上傳區，保持原來的目錄層級。主頁應顯示為 `index.html`，閱讀器應顯示為 `chunqiu-jingwei/index.html`。如果這兩條路徑前面還有一層包裝資料夾，請取消這次上傳，打開包裝資料夾再拖入裡面的各項。原倉庫其他內容、工作流程及驗證檔均保留。
+若只更新閱讀器和文件，在倉庫根目錄將 `chunqiu-jingwei` 資料夾和 `README.md` 一起拖入上傳區。檢查上傳路徑為 `chunqiu-jingwei/index.html`。學術主頁原有的 `index.html` 及 `.github/workflows/pages.yml` 均可原樣保留。如果這兩條路徑前面還有一層包裝資料夾，請取消這次上傳，打開包裝資料夾再拖入裡面的各項。原倉庫其他內容、工作流程及驗證檔均保留。
 
 等所有檔案載入後，填寫本次修改說明，若可直接提交至 `main`，選該項再按 **Commit changes**。這一步會更新公開倉庫並觸發發布。詳細操作見 [GitHub 上傳說明](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)。
 

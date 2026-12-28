@@ -63,7 +63,7 @@ function keep(key,val) {
 }
 const defaultPrefs = {font:21,leading:2,lines:true,variants:'text',classics:true,hideLeft:false,country:'',face:'local'};
 let prefs = Object.assign({},defaultPrefs,local('prefs',{}));
-let page, state = {}, lastBook = local('position',null), renderID=0, moving=false, timer, noticeTimer, navNo=0;
+let page, state = {}, lastBook = null, renderID=0, moving=false, timer, noticeTimer, navNo=0;
 const main = byId('reading'), outline = byId('outline'), timeline = byId('timeline'), popup = byId('dialog');
 function applyPrefs(){
   const el=document.documentElement;
@@ -136,7 +136,7 @@ function saveCurrent(){
   if(!page||moving || location.hash!==page.hash)return;
   state=snap();
   history.replaceState(state,'');
-  if(isReading()){lastBook=bookSnapshot(state);keep('position',lastBook);}
+  if(isReading()&&page.valid){lastBook=bookSnapshot(state);keep('position',lastBook);}
 }
 function bookSnapshot(s){
   const trim=({trail,origin,from,sequence,returnTo,...rest})=>rest;
@@ -148,6 +148,29 @@ function bookReturn(){
   const fallback={hash:yearUrl(page.y),year:page.y.bce};
   const s=state.origin || lastBook || fallback;
   jump(s.hash,{...s,returning:true});
+}
+// 首頁只讀取進度。保留舊版儲存的年、事目、段落與年末時段。
+function readingStart(){
+  return lastBook || {hash:yearUrl(years[0]),year:years[0].bce};
+}
+function loadPosition(){
+  const s=local('position',lastBook);
+  lastBook=typeof s?.hash==='string'&&/^#\/(year|event)\//.test(s.hash)&&decode(s.hash).valid?s:null;
+  if(page?.type==='home')setResumeLinks();
+}
+function setResumeLinks(){
+  const saved=readingStart(),where=byBCE[saved.year]||decode(saved.hash).y;
+  for(const a of $$('[data-nav="year"],#enterBook')){
+    a.href=saved.hash;
+    a.dataset.action='resume';
+    a.title=lastBook?'續讀'+where.title:'從隱公元年開始';
+  }
+}
+function renderHome(){
+  document.title='春秋經緯';
+  outline.replaceChildren();
+  main.replaceChildren(byId('titlePage').content.cloneNode(true));
+  setResumeLinks();
 }
 function go(hash,extra={}){
   const s=snap(), next={year:page.y.bce,origin:isReading()?bookSnapshot(s):state.origin||lastBook,...extra};
@@ -225,7 +248,10 @@ function refreshNav(){
   }
   const link=$('[data-nav="year"]');
   link.href=yearUrl(page.y);
-  byId('brand').href=link.href;
+  delete link.dataset.action;
+  link.removeAttribute('title');
+  const brand=byId('brand');
+  if(nav==='home')brand.setAttribute('aria-current','page');else brand.removeAttribute('aria-current');
   byId('aboutLink').classList.toggle('active',nav==='about');
   document.body.dataset.route=page.type;
 }
