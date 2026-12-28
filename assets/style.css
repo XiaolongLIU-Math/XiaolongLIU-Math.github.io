@@ -135,15 +135,11 @@ a:focus-visible,summary:focus-visible {
 }
 
 .monogram {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 38px;
   height: 38px;
-  background: var(--accent);
-  color: white;
-  border: 1px solid var(--accent);
-  font: 400 2.4rem/1 var(--mono);
-  letter-spacing: 0;
+  flex: none;
+  object-fit: contain;
 }
 
 nav {
@@ -699,6 +695,7 @@ h1 {
 
 .footer {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 20px;
   padding: 1.5rem 0 2rem;
@@ -716,8 +713,27 @@ h1 {
 }
 
 .footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 1px solid var(--rule);
+  white-space: nowrap;
   text-decoration: none;
   color: var(--accent);
+  font-size: .9375rem;
+}
+
+.footer a:is(:hover, :focus-visible) {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+
+.subpage .footer a::before {
+  content: "←";
+  margin-right: .5em;
 }
 
 .subpage {
@@ -907,9 +923,11 @@ mjx-container[display="true"] {
   }
   .footer {
     flex-direction: column;
+    align-items: flex-start;
     gap: 7px;
   }
   .footer a {
+    margin-top: 6px;
     padding-block: 5px;
   }
 }

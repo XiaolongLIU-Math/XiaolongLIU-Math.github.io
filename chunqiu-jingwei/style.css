@@ -73,7 +73,7 @@ mark{background:var(--mark);color:var(--ink);padding:0 .08em}
 .sideFoot button span{color:var(--seal)}
 .nameNav,.indexNav{display:grid;font-size:15px}
 .nameNav a,.indexNav a,.indexNav button{text-align:left;color:var(--soft);padding:6px 0}
-.folded #shell{grid-template-columns:0 minmax(0,1fr) var(--right)}
+.folded #shell{grid-template-columns:minmax(0,1fr) var(--right)}
 .folded #outline{display:none}
 .folded #outlineToggle{display:inline-flex}
 #timeline{background:var(--rail);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
@@ -584,14 +584,32 @@ html:has(body[data-route="event"]){scroll-padding-top:calc(var(--head) + 62px)}
 @media(max-width:350px){.switcher{gap:5px;font-size:13px}.switcher .returnYear svg{display:none}.readingYear a{font-size:12px}}
 @media print{.switcher,.trFoot{display:none}}
 
+/* 短頁的歸途留在頁底，長頁排在末段及年末導覽之後。 */
+#readingColumn{
+  --foot:clamp(78px,10vh,104px);min-width:0;display:flex;flex-direction:column;
+  min-height:calc(100vh - var(--head));min-height:calc(100dvh - var(--head));
+}
+#readingColumn #reading{flex:1;padding-bottom:16px}
+#bookFooter{
+  display:flex;align-items:center;justify-content:center;min-height:var(--foot);
+  padding:8px 12px max(18px,env(safe-area-inset-bottom));
+}
+#returnHome{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;letter-spacing:.12em;
+  border:1px solid var(--border);color:var(--sage);font-size:15px;line-height:1.4;
+  padding:10px 17px;min-height:44px;background:var(--paper);
+}
+#returnHome svg{width:16px;height:16px}
+#returnHome:is(:hover,:focus-visible){border-color:var(--seal);color:var(--seal)}
+@media print{#bookFooter{display:none}#readingColumn{display:block;min-height:0}}
+
 /* 扉頁與正文共用書眉。 */
 body[data-route="home"] #shell{display:block}
 body[data-route="home"] :is(#outline,#timeline,#yearHandle,#outlineToggle){display:none}
-body[data-route="home"] #reading{padding:0}
+body[data-route="home"] #readingColumn #reading{display:flex;justify-content:center;padding:0}
 .cover{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  min-height:calc(100vh - var(--head));min-height:calc(100dvh - var(--head));
-  padding:32px 12px calc(32px + 10vh);gap:clamp(32px,6.2vh,70px);
+  padding:32px 12px;gap:clamp(32px,6.2vh,70px);
 }
 .cover h1{
   font-family:var(--body);font-weight:500;font-size:clamp(42px,min(13.8vw,12vh),88px);
@@ -607,5 +625,5 @@ body[data-route="home"] #reading{padding:0}
 #enterBook::before{content:"";position:absolute;inset:3px;border:1px solid currentColor;opacity:.52;pointer-events:none}
 #enterBook:focus-visible,#enterBook:active{background:var(--seal);color:var(--paper)}
 @media(hover:hover){#enterBook:hover{background:var(--seal);color:var(--paper)}}
-@media(max-height:440px){.cover{padding-block:18px 30px;gap:24px}}
+@media(max-height:440px){.cover{padding-block:12px;gap:18px}#readingColumn{--foot:64px}#bookFooter{padding-block:6px}}
 

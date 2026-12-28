@@ -433,4 +433,8 @@ function openRoute(){
 window.addEventListener('popstate',openRoute);
 window.addEventListener('hashchange',()=>{if(page?.hash!==location.hash)openRoute();});
 history.scrollRestoration='manual';
+// 單獨開啟離線閱讀器時，上層資料夾未必有學術主頁。
+if(location.protocol==='file:'){
+  byId('returnHome').href=/\/chunqiu-jingwei\/index\.html$/.test(location.pathname)?'../index.html':'https://xiaolongliu-math.github.io/';
+}
 applyPrefs();loadPosition();openRoute();

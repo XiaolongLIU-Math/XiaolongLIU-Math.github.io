@@ -4,7 +4,7 @@
 
 ## 春秋經緯與本次更新
 
-學術頁底部依序為 Notes、Links、[春秋經緯](chunqiu-jingwei/)。[Friends](friends/) 保留原網址與朋友名單，入口移到 [Links](links/) 清單最末。各學術頁共用原本的按鈕樣式。
+學術頁底部依序為 Notes、Links、[春秋經緯](chunqiu-jingwei/)。[Friends](friends/) 保留原網址與朋友名單，入口移到 [Links](links/) 清單最末。各學術頁的頁首與分頁圖示使用酒紅底白字「劉」印，閱讀器保留朱色書冊印。點讀書頁末的「返回主頁」或學術子頁末的「Back to homepage」可回到數學主頁。
 
 點學術主頁下方的「春秋經緯」進入[書名首頁](chunqiu-jingwei/#/home)。首頁「進入」與「編年」都會回到這個瀏覽器上次讀到的位置。第一次閱讀從隱公元年開始。點閱讀器左上角書名可隨時回首頁，保留進度。分享指定年、事目或人物時請保留網址的 `#` 及其後文字。現有 `scripts/build.py` 會將整個子站複製到發布目錄並加入站點地圖。修改資料請在開發專案完成，再同步其 `dist/` 的內容。請勿上傳原始 PDF、開發資料、瀏覽器測試輸出或 `_site`。正文採用私人直排白文本，公開前請先確認該整理本的標點、分段及數位整理可供發布。引書、參校本與字型來源見站內「凡例」及 `chunqiu-jingwei/fonts/`。
 
@@ -12,7 +12,9 @@
 
 本倉庫已有 GitHub Pages 工作流程。確認有權公開後，可以直接用瀏覽器更新。先在 GitHub 登入有寫入權限的帳號，進入 [main 分支的上傳頁](https://github.com/xiaolongliu-math/xiaolongliu-math.github.io/upload/main)。也可在倉庫首頁選 **Add file → Upload files**。
 
-若只更新閱讀器和文件，在倉庫根目錄將 `chunqiu-jingwei` 資料夾和 `README.md` 一起拖入上傳區。檢查上傳路徑為 `chunqiu-jingwei/index.html`。學術主頁原有的 `index.html` 及 `.github/workflows/pages.yml` 均可原樣保留。如果這兩條路徑前面還有一層包裝資料夾，請取消這次上傳，打開包裝資料夾再拖入裡面的各項。原倉庫其他內容、工作流程及驗證檔均保留。
+這次同時更新學術站標誌、閱讀器圖示及頁尾。打開「本次上傳」資料夾，全選裡面的 11 個項目，拖到倉庫根目錄的上傳區。共 17 份檔案。請確認路徑中有 `assets/favicon.svg`、`index.html` 和 `chunqiu-jingwei/index.html`，最前面沒有「本次上傳」這一層。保留原倉庫和工作流程，無需先刪除任何檔案。
+
+日後若只更新閱讀器和文件，在倉庫根目錄將 `chunqiu-jingwei` 資料夾和 `README.md` 一起拖入上傳區。檢查上傳路徑為 `chunqiu-jingwei/index.html`。學術主頁原有的 `index.html` 及 `.github/workflows/pages.yml` 均可原樣保留。如果這兩條路徑前面還有一層包裝資料夾，請取消這次上傳，打開包裝資料夾再拖入裡面的各項。原倉庫其他內容、工作流程及驗證檔均保留。
 
 等所有檔案載入後，填寫本次修改說明，若可直接提交至 `main`，選該項再按 **Commit changes**。這一步會更新公開倉庫並觸發發布。詳細操作見 [GitHub 上傳說明](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)。
 
@@ -22,9 +24,9 @@
 
 ```sh
 git status --short
-git add -- README.md index.html assets/style.css notes/index.html friends/index.html links/index.html experts/index.html tools/index.html chunqiu-jingwei/
+git add -- README.md index.html favicon.ico apple-touch-icon.png assets/favicon.svg assets/liu-32.png assets/style.css notes/index.html friends/index.html links/index.html experts/index.html tools/index.html chunqiu-jingwei/
 git diff --cached --stat
-git commit -m "將 Friends 收入 Links，加入春秋經緯閱讀器"
+git commit -m "學術站改用劉字陰文印，分開兩站圖示並補上頁尾返回按鈕"
 git push origin main
 ```
 
@@ -220,13 +222,18 @@ python3 scripts/build.py --base-url https://你的GitHub用户名.github.io
 
 - 标题与正文：EB Garamond。
 - 导航与辅助信息：Source Sans 3。
-- 年份、日期、章节编号及 L 标志：Courier Prime。
-- 浏览器图标使用 Courier Prime 的 L 字形轮廓，不依赖设备上安装的字体。
+- 年份、日期及章节编号使用 Courier Prime。
 - 配色：墨蓝、酒红与暖灰。Research 介绍段落使用酒红色 M 首字下沉。
 - 字体许可证与来源：`assets/fonts/` 中的 OFL 文件和 `PROVENANCE.txt`。
 - 数学组件许可证：`assets/MATHJAX-LICENSE`。
 
 照片和文字仍属于各自权利人；字体与数学组件遵循附带的开源许可。
+
+### 「劉」字印
+
+学术主页和五个子页的页首及浏览器图标取自哈佛燕京图书馆藏[《金石韻府》所录第四个「劉」字](https://codh.rois.ac.jp/tensho/unicode/U%2B5289/#TE00001)。从[原图](https://codh.rois.ac.jp/tensho/book/TE00001/characters/U+5289/U+5289_TE00001_0087_1_X2894_Y1980.jpg)分离朱色笔画，保留原字比例，制成酒红底白字的阴文印。印面采用与主页顶线相同的酒红色 `#793D49`，外缘为本站所加。《春秋經緯》保留独立的书册图标。
+
+字形来源为『篆書字体データセット』（国文学研究資料館が複数の機関から収集／CODH・DHII加工）[doi:10.20676/00000390](https://doi.org/10.20676/00000390)。本站的「劉」字印及其各尺寸图标按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 共享。这一许可仅涉及上述图像。
 
 ## 官方参考
 
