@@ -1,7 +1,7 @@
 /* 春秋經緯　橫排閱讀本 */
-@font-face{font-family:經緯宋;src:url(./fonts/jingwei-song.woff2) format("woff2");font-display:swap}
-@font-face{font-family:經緯明;src:url(./fonts/jingwei-exta.woff2) format("woff2");font-display:swap}
-@font-face{font-family:經緯擴;src:url(./fonts/jingwei-extb.woff2) format("woff2");font-display:swap}
+@font-face{font-family:經緯宋;src:url(./fonts/jingwei-song.woff2?v=3e44e8f908d5) format("woff2");font-display:swap}
+@font-face{font-family:經緯明;src:url(./fonts/jingwei-exta.woff2?v=a92c0bf3967a) format("woff2");font-display:swap}
+@font-face{font-family:經緯擴;src:url(./fonts/jingwei-extb.woff2?v=4971664a6a0a) format("woff2");font-display:swap}
 :root{
  --paper:#f8f6ee;--rail:#f6f4eb;--ink:#203733;--soft:#53675e;--light:#78786a;--faint:#8b897a;--line:#d8d5c6;--rule:#e6e1d3;
  --seal:#a23b24;--sealDark:#852f1d;--sage:#355e53;--wash:#e9ede4;--sun:#f2e6d5;--mark:#f0dbab;--border:#c8c7b7;

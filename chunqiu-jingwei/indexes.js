@@ -5,7 +5,7 @@ function snippetLink(bid,a,z,note='',kind='',person=''){
   const t=b.text,start=Math.max(a-17,0),end=Math.min(size(t),z+25);
   const line=(start?'…':'')+esc(cut(t,start,a))+'<mark>'+esc(cut(t,a,z))+'</mark>'+esc(cut(t,z,end))+(end<size(t)?'…':'');
   return `<div class="result"><a href="${yearUrl(y,bid,a,z)}" class="snippet">
-    <small>${b.label}　前${y.bce} ${esc(kind)}</small>
+    <small>${b.label}　前${y.bce}${printPage(b,a,z)} ${esc(kind)}</small>
     <p>${line}</p></a>${note?`<div class="remark">${esc(note)}</div>`:''}${person?whoLink(person):''}</div>`;
 }
 const pathQuery=(base,q)=>base+param({...Object.fromEntries(page.query.entries()),...q});
@@ -58,7 +58,8 @@ function eventIndex(){
     ${query||vol||unmatched?'<a href="#/events">清除篩選</a>':''}
     </nav>${unmatched?`<h2>未分類傳文</h2>${join(free)||'<p>各傳文塊均有對應的馬氏選文。</p>'}`:html||'<p class="absence">未見相符的事目。</p>'}</article>`;
 }
-const matchesPerson=(p,key)=>unique([p.name,...p.aliases,...p.forms||[],p.given,p.style,p.posthumous,p.clan,p.id].filter(Boolean)).some(v=>fold(v).includes(key));
+const personStates=p=>unique([p.state,...p.alsoStates||[]]);
+const matchesPerson=(p,key)=>unique([p.name,...p.aliases,...p.forms||[],p.given,p.style,p.posthumous,p.clan,p.id,...personStates(p).map(s=>s+'·'+p.name)].filter(Boolean)).some(v=>fold(v).includes(key));
 function personIndexHTML(p){
   const aliases=unique([...p.aliases,p.given&&p.given.length>1?p.given:'',p.style].filter(n=>n&&n!==p.name));
   return `<a href="${personUrl(p.id)}" class="catalogPerson"><span>${esc(p.name)}<small>${esc(p.state)}</small></span>
@@ -68,9 +69,9 @@ async function peopleIndex(id){
   const people=Object.values(await CJ.load('persons'));
   if(renderID!==id)return;
   const stateKey=page.query.get('state'),q=fold(page.query.get('q'));
-  const groups={};for(const p of people)if(matchesPerson(p,q))groups[p.state]=(groups[p.state]||0)+1;
+  const groups={};for(const p of people)if(matchesPerson(p,q))for(const s of personStates(p))groups[s]=(groups[s]||0)+1;
   const states=Object.keys(groups).sort((a,b)=>groups[b]-groups[a]);
-  const scoped=people.filter(p=>(!stateKey||p.state===stateKey)&&matchesPerson(p,q));
+  const scoped=people.filter(p=>(!stateKey||personStates(p).includes(stateKey))&&matchesPerson(p,q));
   const ref=s=>pathQuery('#/people',{state:s,p:null});
   indexSide('按國查人',`<a href="${ref(null)}">全部國別</a>`+join(states.map(k=>`<a href="${ref(k)}" class="${stateKey===k?'active':''}">${esc(k)}<small>${groups[k]}</small></a>`)));
   const exact=p=>[p.name,...p.aliases,...p.forms||[],p.given,p.style].some(s=>s&&fold(s)===q)?1:0;
@@ -96,8 +97,9 @@ async function nameIndex(id){
   const subset=same?rows.filter(r=>r[3]===type):rows;
   setHits(subset,w);
   const candidates=Array.isArray(current?.[4])?current[4]:[];
-  const location=places.gloss[q]||[];
-  const oldGeo=join((places.catalog[q]||[]).map(([tag,head])=>{
+  const geographic=!current || type==='place' || type==='state' || type==='name';
+  const location=geographic?(places.gloss[q]||[]):[];
+  const oldGeo=join((geographic?(places.catalog[q]||[]):[]).map(([tag,head])=>{
     const [name,url]=core.bibliography[tag];
     return `<p class="sourceLine">${external(url,name)}　${tag==='c4'?'一地異名':'同名異地'}　${esc(head)}</p>`;
   }));
@@ -106,7 +108,7 @@ async function nameIndex(id){
   indexSide('專名索引',`<a href="#/search?q=${enc(w)}">全文檢索「${esc(w)}」</a><a href="#/people?q=${enc(w)}">名氏譜</a>`);
   const base='#/name/'+enc(w);
   main.innerHTML=`<article class="reference">${indexHeading(esc(w))}
-    <div class="identity">${modeLabels[type]}${current?.[5]?'　'+esc(current[5]):''}</div>
+    <div class="identity">${modeLabels[type]}${type==='title'?'，名號未詳':''}${current?.[5]?'　'+esc(current[5]):''}</div>
     ${current?snippetLink(...current.slice(0,3)):''}
     ${cards?(type==='collective'?'<h2>此處並稱</h2>':'<h2>可能所指</h2><p>下列為名氏或君位相合的候選，尚不能確指。</p>')+cards:''}
     ${oldGeo?`<h2>地名辨異</h2>${oldGeo}`:''}

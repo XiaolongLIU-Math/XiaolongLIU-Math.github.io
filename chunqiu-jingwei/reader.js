@@ -43,7 +43,7 @@ function rawSegment(b,a=0,z=size(b.text),highlight=[]){
       const [x,y,k,key,note,basis]=mark;
       const word=s.slice(x,y).join('');
       const isPerson=k==='person',href=isPerson?personUrl(key):nameUrl(word,b.id,x);
-      const title=isPerson?key.replace('·',' · '):(modeLabels[k]||'專名')+' · '+word;
+      const title=isPerson?personLabel(key).replace('·',' · '):(modeLabels[k]||'專名')+' · '+word;
       out=`<a href="${esc(href)}" class="term ${k}${cls}${start>x?' continued':''}${pos<y?' continues':''}" ${pt} title="${esc(title)}" data-word="${esc(word)}" ${isPerson?'data-person="'+esc(key)+'"':''}>${out}</a>`;
     }else if(s[start]>='䷀'&&s[start]<='䷿'){
       const n=s[start].codePointAt(0)-0x4dbf;

@@ -22,6 +22,12 @@ const atYear = bid => byBCE[Number(bid.slice(1,4))];
 const book = y => CJ.get('book-'+y.code)?.[y.bce] || [];
 const loadBook = async y => (await CJ.load('book-'+y.code))[y.bce];
 const blockAt = bid => book(atYear(bid)).find(b=>b.id===bid);
+function printPage(b,a,z){
+  if(!b?.pdfPage||!Number.isInteger(a))return '';
+  const at=n=>b.pdfPage+(b.turns||[]).filter(i=>i<=n).length;
+  const first=at(a),last=at(Math.max(a,(z||a)-1));
+  return '　PDF '+first+(last===first?'':'–'+last)+' 頁';
+}
 const loadAll = () => Promise.all(firstYears.map(loadBook));
 const param = values => {
   const q = new URLSearchParams();
@@ -40,7 +46,8 @@ const dotIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 
 const backIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>';
 const chevron = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>';
 const iconCopy = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM16 7V3H4v14h3"/></svg>';
-const modeLabels = {person:'人名',state:'國名',clan:'氏族',place:'地名',name:'專名',title:'爵稱',uncertain:'稱謂待辨',collective:'合稱',star:'星名',book:'篇名',divinity:'神祇',object:'器物名',rite:'祭名'};
+const personLabel = k => core.display?.[k] || k;
+const modeLabels = {person:'人名',state:'國名',clan:'氏族',place:'地名',name:'專名',title:'爵稱',uncertain:'稱謂待辨',collective:'合稱',star:'星名',book:'篇名',divinity:'神祇',object:'器物名',rite:'祭名',posthumous:'諡字',appellation:'稱謂'};
 const yearEvents = {}, blockEvents = {}, blockRange = {};
 for (const e of events) {
   e.years = unique(e.r.map(r=>atYear(r[0]).bce));
@@ -113,7 +120,7 @@ function decode(hash){
   if(type==='event'){ev=byEvent[a];y=byRoute[b+'/'+c] || (ev&&!b?atYear(ev.r[0][0]):null);}
   const yr=y || byBCE[state.year] || byBCE[lastBook?.year] || years[0];
   return {type,hash,parts,query,y:yr,ev,valid:type==='year'?!!y:type==='event'?!!(y&&ev):true,
-    court:type==='year'&&c==='court',country:slugState[d]||d,phase:f,who:a,bid:query.get('b')||'',
+    court:type==='year'&&c==='court',country:slugState[d]||d,phase:f,who:type==='person'?(core.redirects?.[a]||a):a,bid:query.get('b')||'',
     at:Math.max(0,Number(query.get('at'))||0),end:Math.max(0,Number(query.get('end'))||0),
     view:['full','all'].includes(query.get('view'))?query.get('view'):'selected'};
 }

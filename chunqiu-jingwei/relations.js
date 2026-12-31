@@ -3,7 +3,7 @@ let evidenceList=[],familyModel=null;
 const relativeWords={father:'生父',mother:'生母',spouse:'配偶',sibling:'兄弟姊妹',adopt:'收養',stepmother:'繼母',legalMother:'嫡母',heir:'繼嗣'};
 const realName = key => CJ.get('persons')?.[key]?.name || key?.split('·').slice(1).join('·') || '未詳';
 const cleanName = key => realName(key).split('〔')[0];
-const whoLink = (key,cls='') => `<a href="${personUrl(key)}" class="personLink ${cls}" data-person="${esc(key)}" title="${esc(key)}">${esc(realName(key))}</a>`;
+const whoLink = (key,cls='') => `<a href="${personUrl(key)}" class="personLink ${cls}" data-person="${esc(key)}" title="${esc(personLabel(key))}">${esc(realName(key))}</a>`;
 function proofsOf(row){
   const list=[row.proof,...(row.proofs||[])].filter(Boolean);
   return list.filter((q,i)=>list.findIndex(t=>t.source===q.source && t.block===q.block && t.quote===q.quote && t.start===q.start)===i);
@@ -17,7 +17,7 @@ function evidenceButton(title,rows,label='據',css='cite',note=''){
 function proofHTML(p){
   const y=p.block?atYear(p.block):null;
   const text=esc(p.quote||'');
-  const where=esc(p.source||'')+(y?'　'+esc(blockAt(p.block)?.label||y.title):'');
+  const where=esc(p.source||'')+(y?'　'+esc(blockAt(p.block)?.label||y.title)+printPage(blockAt(p.block),p.start,p.end):'');
   return `<section class="evidence"><div class="sourceTitle">${where}</div>${text?`<blockquote>${text}</blockquote>`:''}
     ${y?`<a href="${yearUrl(y,p.block,p.start,p.end)}" class="source">回到原句 →</a>`:''}
     ${p.url?external(p.url,'核對來源'):''}</section>`;
@@ -280,7 +280,7 @@ function drawTree(){
   const shape=nodes.map(({k,x,y,title,blank,repeated})=>{
     if(!k)return `<div class="node missing" style="${style(x,y)}">${blank}</div>`;
     const focused=k===familyModel.id&&!repeated;
-    return `<a class="node${focused?' focus':''}${repeated?' same':''}" data-person="${esc(k)}" href="${personUrl(k)}" style="${style(x,y)}" title="${esc(k)}">
+    return `<a class="node${focused?' focus':''}${repeated?' same':''}" data-person="${esc(k)}" href="${personUrl(k)}" style="${style(x,y)}" title="${esc(personLabel(k))}">
       <small>${repeated?'同人':title}</small><span>${esc(cleanName(k))}</span></a>`;
   });
   host.innerHTML=`<div class="treeBounds" style="width:${w*scale}px;height:${h*scale}px"><div class="tree" style="width:${w}px;height:${h}px;transform:scale(${scale})">
@@ -337,11 +337,12 @@ async function renderPerson(id){
     const [name,url]=core.bibliography[tag];
     return `<p class="sourceLine">${external(url,name)}　${esc(forms.join('、'))}</p>`;
   }));
-  const discussion=join((p.discussion||[]).map((d,i)=>`<details class="fold" data-key="discuss${i}"><summary>辨證　${esc(d.subject)}</summary><p>${esc(d.decision)}</p><p class="remark">${esc(d.reason)}</p>${join(Object.entries(d.refs).map(([label,u])=>external(u,label)+'　'))}</details>`));
+  const discussion=join((p.discussion||[]).map((d,i)=>`<details class="fold" data-key="discuss${i}"><summary>辨證　${esc(d.subject)}</summary><p>${esc(d.decision)}</p><p class="remark">${esc(d.reason)}</p>${d.peers?.length?`<p class="remark">參看　${d.peers.map(k=>whoLink(k)).join('、')}</p>`:''}${join(Object.entries(d.refs).map(([label,u])=>external(u,label)+'　'))}</details>`));
   const sources=occ.map(([bid,a,z,w,method,note])=>snippetLink(bid,a,z,['核','訂','表'].includes(method)?note:method==='爵'?'據本年爵稱與君位對讀':'依名氏譜或已錄異稱對讀'));
   main.innerHTML=`<article class="reference personPage">
      <div class="minor">${backReading()}${back}<a href="#/people">人物索引</a></div>
      <h1>${esc(p.name)}<small>${esc(p.state)}</small></h1>
+     ${p.alsoStates?.length?`<p class="remark">另見於${esc(p.alsoStates.join('、'))}。國別按原譜與經傳分列，任職年代另見各年君臣表。</p>`:''}
      <div class="identity">${esc(names.join('　'))}${aliases.length?'　又稱'+esc(aliases.join('、')):''}</div>
      ${f.list.length?showTree()+`<div class="relatives">${relativeRows(f)}</div>`:'<p class="absence">未見可核實的親屬記載。</p>'}
      ${discussion}<div class="sourceLine">名氏所據　${peopleSource}</div>${concordance}
