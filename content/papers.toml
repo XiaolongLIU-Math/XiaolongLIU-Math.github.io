@@ -1,0 +1,53 @@
+# 同一年只显示一个年份，按年倒序，同年按文件顺序。只填 arXiv 编号，摘要页和 PDF 链接会自动生成。
+# 公式用单引号包住的字符串，摘要可直接分段，长行也可以换行。
+
+[[paper]]
+title = "$K$-theoretic zero-dimensional Donaldson-Thomas invariants for local Calabi-Yau $4$-folds"
+authors = ["Xiaolong Liu"]
+year = 2026
+pages = 37
+arxiv = "2612.38950"
+abstract = '''
+We define and compute the $K$-theoretic zero-dimensional Donaldson-Thomas invariants
+for local log Calabi-Yau $4$-folds with smooth boundary. Our approach combines a
+degeneration formula with a quantum difference equation, and also gives a new proof
+of Nekrasov's magnificent four conjecture.
+'''
+
+[[paper]]
+title = "On logarithmic Donaldson-Thomas invariants for local Calabi-Yau $4$-folds"
+authors = ["Xiaolong Liu"]
+year = 2026
+pages = 62
+status = "Submitted"
+arxiv = "2609.17720"
+abstract = '''
+In this paper, we study logarithmic Donaldson-Thomas invariants for local log
+Calabi-Yau $4$-folds with simple normal crossing divisors. Using the family version
+of shifted Lagrangian classes announced by Khan-Kinjo-Park-Safronov, we construct
+relative and family logarithmic $\mathsf{DT}_4$-theories for logarithmic Hilbert
+schemes of curves, and prove a degeneration formula.
+
+For logarithmic Hilbert schemes of points, we construct virtual classes and prove a
+degeneration formula in Chow groups; in particular, it is independent of shifted
+Lagrangian classes. Finally, combining our degeneration formula with logarithmic
+cobordism, we explicitly compute the zero-dimensional logarithmic
+$\mathsf{DT}_4$-invariants for local surface snc pairs.
+'''
+
+[[paper]]
+title = 'Donaldson–Thomas invariants of \([\mathbb{C}^4/\mathbb{Z}_r]\)'
+authors = ["Xiaolong Liu"]
+year = 2025
+pages = 31
+status = "Submitted"
+arxiv = "2507.21582"
+abstract = '''
+We compute the zero-dimensional Donaldson-Thomas invariants of the quotient stack
+$[\mathbb{C}^4/\mathbb{Z}_r]$, confirming a conjecture of Cao-Kool-Monavari. Our
+main theorem is established through an orbifold analogue of Cao-Zhao-Zhou's
+degeneration formula combined with the zero-dimensional Donaldson-Thomas invariants
+for $\widetilde{\mathbb C^2/\mathbb Z_r}\times\mathbb{C}^2$ and an explicit
+determination of orientations of Hilbert schemes of points on
+$[\mathbb{C}^4/\mathbb{Z}_r]$.
+'''

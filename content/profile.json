@@ -1,0 +1,29 @@
+{
+  "@type": "Person",
+  "@id": "#person",
+  "name": "Xiaolong Liu",
+  "alternateName": [
+    "刘晓龙",
+    "劉曉龍"
+  ],
+  "jobTitle": "Ph.D. student in mathematics",
+  "affiliation": {
+    "@type": "Organization",
+    "name": "Academy of Mathematics and Systems Science, Chinese Academy of Sciences",
+    "url": "https://english.amss.cas.cn/"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Shandong University"
+  },
+  "sameAs": [
+    "https://sites.google.com/view/xiaolongliu-math/homepage"
+  ],
+  "knowsAbout": [
+    "Algebraic geometry",
+    "Moduli spaces",
+    "Derived geometry",
+    "Enumerative geometry",
+    "Donaldson–Thomas theory"
+  ]
+}

@@ -1,0 +1,55 @@
+# 日期用 YYYY-MM-DD。会按日期倒序分年。没有会议、地点或讲义网址时可以不填对应的链接。
+
+[[talk]]
+date = 2026-12-09
+title = "On logarithmic Donaldson–Thomas invariants for local Calabi–Yau fourfolds"
+event = "Workshop on moduli spaces and their enumerative invariants"
+event_url = "http://www.mcm.ac.cn/events/programs/202611/t20261125_1220659.html"
+venue = "Morningside Center of Mathematics"
+venue_url = "http://www.mcm.ac.cn"
+institution = "AMSS, CAS"
+city = "Beijing, China"
+
+[[talk]]
+date = 2026-04-10
+title = 'Virtual enumerative geometry and Donaldson–Thomas invariants of \([\mathbb{C}^4/\mathbb{Z}_r]\)'
+event = "Invited talk"
+venue = "Shandong University"
+venue_url = "https://www.en.sdu.edu.cn/"
+city = "Jinan, China"
+
+[[talk]]
+date = 2026-03-20
+title = 'Donaldson–Thomas invariants of \([\mathbb{C}^4/\mathbb{Z}_r]\)'
+event = "Invited talk"
+venue = "Beijing Institute of Technology"
+venue_url = "https://www.bit.edu.cn/"
+city = "Beijing, China"
+
+[[talk]]
+date = 2025-12-19
+title = 'Donaldson–Thomas invariants of \([\mathbb{C}^4/\mathbb{Z}_r]\)'
+event = "Strings, Geometry and Supersymmetry"
+event_url = "https://sites.google.com/view/stringsgeometrysusy2025/home"
+kind = "Short talk"
+venue = "Yau Mathematical Sciences Center (YMSC)"
+venue_url = "https://ymsc.tsinghua.edu.cn/en/"
+institution = "Tsinghua University"
+city = "Beijing, China"
+
+[[talk]]
+date = 2025-12-05
+title = 'Donaldson–Thomas invariants of \([\mathbb{C}^4/\mathbb{Z}_r]\)'
+event = "A. Okounkov's Friday Morning Seminar"
+event_url = "https://www.math.columbia.edu/~okounkov/Friday.html"
+venue = "Shanghai Institute for Mathematics and Interdisciplinary Sciences (SIMIS)"
+venue_url = "https://www.simis.cn/"
+city = "Shanghai, China"
+
+[[talk]]
+date = 2025-07-30
+title = 'Donaldson–Thomas invariants of \([\mathbb{C}^4/\mathbb{Z}_r]\)'
+event = "Mathematics Inspired by String Theory · Celebrating the 60th birthday of Conan Leung"
+event_url = "https://sites.google.com/view/mist-shenzhen-2025/general-information?authuser=0"
+venue = "Southern University of Science and Technology"
+city = "Shenzhen, China"

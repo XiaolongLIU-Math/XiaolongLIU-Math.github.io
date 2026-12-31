@@ -6,20 +6,33 @@ https://cdn.jsdelivr.net/npm/@fontsource-variable/eb-garamond@latest/files/eb-ga
 eb-garamond-latin-ext.woff2
 https://cdn.jsdelivr.net/npm/@fontsource-variable/eb-garamond@latest/files/eb-garamond-latin-ext-wght-normal.woff2
 
-source-sans-3-latin.woff2
-https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@latest/files/source-sans-3-latin-wght-normal.woff2
-
-source-sans-3-latin-ext.woff2
-https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@latest/files/source-sans-3-latin-ext-wght-normal.woff2
-
 courier-prime-latin.woff2
 https://cdn.jsdelivr.net/npm/@fontsource/courier-prime@latest/files/courier-prime-latin-400-normal.woff2
 
 EB-Garamond-OFL.txt
 https://cdn.jsdelivr.net/npm/@fontsource-variable/eb-garamond@latest/LICENSE
 
-Source-Sans-3-OFL.txt
-https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@latest/LICENSE
-
 Courier-Prime-OFL.txt
 https://cdn.jsdelivr.net/npm/@fontsource/courier-prime@latest/LICENSE
+
+Local edition, 2026-12-31. These additions are distributed under SIL OFL 1.1.
+
+Cormorant-Garamond-OFL.txt and cormorant-garamond-latin-wght-normal.woff2
+cormorant-garamond-latin-ext-wght-normal.woff2
+https://registry.npmjs.org/@fontsource-variable/cormorant-garamond/-/cormorant-garamond-6.0.2.tgz
+https://github.com/CatharsisFonts/Cormorant
+
+eb-garamond-latin-wght-italic.woff2 (conference titles, publication status, captions and citations)
+https://registry.npmjs.org/@fontsource-variable/eb-garamond/-/eb-garamond-6.0.2.tgz
+
+Noto-Serif-TC-OFL.txt and noto-serif-tc.woff2
+Noto Serif TC 500, Google Fonts, v37. Small local character subset for the
+Chinese navigation and colophon. The collected name is a separate transparent image.
+https://fonts.google.com/noto/specimen/Noto+Serif+TC
+https://github.com/google/fonts/blob/main/ofl/notoseriftc/OFL.txt
+
+Mathematics
+https://registry.npmjs.org/katex/-/katex-0.19.6.tgz
+Original dist/katex.min.js, KaTeX WOFF2 fonts, CSS with WOFF/TTF fallbacks omitted.
+See ../math/KATEX-LICENSE.txt.
+

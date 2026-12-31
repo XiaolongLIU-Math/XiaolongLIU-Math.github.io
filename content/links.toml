@@ -1,0 +1,42 @@
+# 下面每行是一个独立条目。外部网址使用完整的 https 或 http 地址。
+
+links = [
+  { name = "Conferences in algebraic geometry", url = "https://math.stanford.edu/~vakil/conferences.html" },
+  { name = "The Stacks Project", url = "https://stacks.math.columbia.edu/" },
+  { name = "Banana Space", url = "https://www.bananaspace.org/" },
+  { name = "Kerodon", url = "https://kerodon.net/" },
+]
+
+tools = [
+  { name = "FanoGraphy", url = "https://www.fanography.info/", description = "A tool to visually study the geography of Fano 3-folds." },
+  { name = "Cohomology of complete intersections", url = "https://pbelmans.ncag.info/cohomology-tables/" },
+  { name = "About finite groups", url = "https://people.maths.bris.ac.uk/~matyd/GroupNames/" },
+]
+
+experts = [
+  { name = "Chenjing Bu", url = "https://chenjing-bu.github.io/" },
+  { name = "Yalong Cao", url = "https://sites.google.com/site/yalongcaoshomepage/home" },
+  { name = "Ben Davison", url = "https://sites.google.com/site/bendavisonmath/research?authuser=0" },
+  { name = "Baohua Fu", url = "http://www.math.ac.cn/people/fbh/" },
+  { name = "Daniel Halpern-Leistner", url = "https://danielhl.github.io/" },
+  { name = "Dominic Joyce", url = "https://people.maths.ox.ac.uk/joyce/" },
+  { name = "Adeel Khan", url = "https://www.preschema.com/" },
+  { name = "Tasuki Kinjo", url = "https://sites.google.com/view/tasuki-kinjo/home?authuser=0" },
+  { name = "Martijn Kool", url = "https://webspace.science.uu.nl/~kool0009/" },
+  { name = "Alexander Kuznetsov", url = "https://homepage.mi-ras.ru/~akuznet/" },
+  { name = "Jacob Lurie", url = "https://www.math.ias.edu/~lurie/" },
+  { name = "Sergej Monavari", url = "https://sites.google.com/view/sergej-monavari-math/home-page?authuser=0" },
+  { name = "Hiraku Nakajima", url = "https://member.ipmu.jp/hiraku.nakajima/nakajima.html" },
+  { name = "Andrei Okounkov", url = "https://www.math.columbia.edu/~okounkov/" },
+  { name = "Rahul Pandharipande", url = "https://people.math.ethz.ch/~rahul/" },
+  { name = "Hyeonjun Park", url = "https://sites.google.com/view/hyeonjunpark/home?authuser=0" },
+  { name = "Pavel Safronov", url = "https://sites.google.com/site/psafronov/home?authuser=0" },
+  { name = "Yukinobu Toda", url = "https://www.u-tokyo.ac.jp/focus/en/people/people100396.html" },
+]
+
+friends = [
+  { name = "Zhiyu Liu", url = "https://sites.google.com/view/zhiyuliu" },
+  { name = "Junzhe Lyu", url = "https://taiataiat.github.io/" },
+  { name = "Ziwei Wei", url = "https://weiziwei-math.github.io/" },
+  { name = "Haoyuan Geng", url = "https://nicolaskeng.github.io/" },
+]
