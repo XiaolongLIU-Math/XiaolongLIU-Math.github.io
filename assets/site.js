@@ -11,6 +11,55 @@
   const abstracts = panels.filter(p => p.button.dataset.panel === 'abstract');
   const all = document.querySelector('[data-abstracts]');
 
+  // Only keep the last reading position for a trip to the independent reader.
+  const book = document.querySelector('.annals');
+  const readingKey = 'math:reader-return';
+  const appleWebKit = navigator.vendor === 'Apple Computer, Inc.';
+  let visitingBook = document.referrer.startsWith(book.href);
+  let recorded = false;
+  let saved;
+  try {
+    saved = JSON.parse(sessionStorage.getItem(readingKey));
+    sessionStorage.removeItem(readingKey);
+  } catch { /* Storage is optional. */ }
+  const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+  if (saved?.url === location.href && ['back_forward', 'reload'].includes(navigationType)) {
+    visitingBook = true;
+    for (const {detail} of panels) detail.open = saved.open.includes(detail.id);
+    // Otherwise Safari repositions the fragment after restoring the scroll.
+    const hash = appleWebKit && location.hash;
+    if (hash) history.replaceState(history.state, '', location.href.split('#')[0]);
+    window.addEventListener('pageshow', () => {
+      window.scrollTo(0, saved.y);
+      if (hash) setTimeout(() => history.replaceState(history.state, '', hash), 0);
+    }, {once: true});
+  }
+
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a');
+    if (link) visitingBook = link === book;
+  });
+  window.addEventListener('pagehide', () => {
+    if (!visitingBook) return;
+    const open = panels.filter(p => p.detail.open).map(p => p.detail.id);
+    try {
+      sessionStorage.setItem(readingKey, JSON.stringify({url: location.href, y: window.scrollY, open}));
+      recorded = true;
+    } catch { recorded = false; }
+  });
+  window.addEventListener('pageshow', event => {
+    // Safari ignores dynamic icon changes and skips icon discovery on a
+    // cached return. Only this route needs a fresh document, once.
+    if (!event.persisted || !visitingBook || !recorded) return;
+    if (appleWebKit && navigator.onLine) {
+      visitingBook = false;
+      location.reload();
+    } else {
+      try { sessionStorage.removeItem(readingKey); } catch { /* Storage is optional. */ }
+    }
+  });
+
   function sync() {
     for (const {button, detail} of panels) {
       button.setAttribute('aria-expanded', String(detail.open));
