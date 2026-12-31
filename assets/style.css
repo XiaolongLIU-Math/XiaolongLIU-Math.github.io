@@ -393,7 +393,16 @@ figcaption {
   padding: 3px 0 3px 1.25em;
   border-left: 1px solid #b0bcb3;
 }
-.abstract-text { max-width: 76ch; }
+.abstract-text p {
+  text-align: justify;
+  text-wrap: pretty;
+}
+
+@media (max-width: 495px) {
+  .abstract-text p {
+    text-align: start;
+  }
+}
 .abstract-text p + p { margin-top: .65em; }
 .katex { font-size: .99em; letter-spacing: normal; }
 :is(h3, h4, .note-entry) .katex { font-size: .9em; }
