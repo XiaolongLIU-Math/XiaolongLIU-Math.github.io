@@ -11,33 +11,6 @@
   const abstracts = panels.filter(p => p.button.dataset.panel === 'abstract');
   const all = document.querySelector('[data-abstracts]');
 
-  // Keep the two seals in separate tabs. The reader's ordinary home link
-  // lands here, so it can return to the original tab without editing the book.
-  const book = document.querySelector('.annals');
-  const readerTabs = new WeakSet();
-  const returnHome = 'xiaolong-math:reader-home';
-  book.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button !== 0 ||
-        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (book.origin !== location.origin || location.origin === 'null') return;
-    const tab = window.open(book.href, '_blank');
-    if (!tab) return; // Keep the ordinary link if the browser blocks the open.
-    event.preventDefault();
-    readerTabs.add(tab);
-  });
-
-  window.addEventListener('message', event => {
-    if (event.origin !== location.origin || event.data !== returnHome ||
-        !readerTabs.has(event.source)) return;
-    readerTabs.delete(event.source);
-    window.focus();
-    event.source.close();
-  });
-  if (document.body.classList.contains('home') && window.opener &&
-      document.referrer.startsWith(book.href) && location.origin !== 'null') {
-    window.opener.postMessage(returnHome, location.origin);
-  }
-
   function sync() {
     for (const {button, detail} of panels) {
       button.setAttribute('aria-expanded', String(detail.open));
